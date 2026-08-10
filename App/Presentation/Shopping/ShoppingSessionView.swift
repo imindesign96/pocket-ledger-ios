@@ -12,6 +12,7 @@ struct ShoppingSessionView: View {
                 .font(.largeTitle.bold())
             Text(manager.currentTotalMinor, format: .currency(code: "JPY"))
                 .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .accessibilityIdentifier("shopping.total")
             ProgressView(
                 value: Double(manager.currentTotalMinor),
                 total: Double(manager.budgetMinor)
@@ -21,6 +22,7 @@ struct ShoppingSessionView: View {
             if manager.isActive {
                 HStack {
                     Button("+ ¥500") { Task { await manager.add(amountMinor: 500) } }
+                        .accessibilityIdentifier("shopping.add.500")
                     Button("+ ¥1,000") { Task { await manager.add(amountMinor: 1_000) } }
                 }
                 .buttonStyle(.bordered)
@@ -29,6 +31,7 @@ struct ShoppingSessionView: View {
             } else {
                 Button("Start Live Activity") { Task { await manager.start() } }
                     .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("shopping.start.button")
             }
 
             if let error = manager.errorMessage {
@@ -41,4 +44,3 @@ struct ShoppingSessionView: View {
         .navigationTitle("Shopping")
     }
 }
-

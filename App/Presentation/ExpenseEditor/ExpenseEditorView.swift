@@ -36,8 +36,10 @@ struct ExpenseEditorView: View {
                 Section("Expense") {
                     TextField("Merchant", text: $merchantName)
                         .textInputAutocapitalization(.words)
+                        .accessibilityIdentifier("expense.editor.merchant")
                     TextField("Amount (JPY)", text: $amount)
                         .keyboardType(.numberPad)
+                        .accessibilityIdentifier("expense.editor.amount")
                     Picker("Category", selection: $category) {
                         ForEach(ExpenseCategory.allCases, id: \.self) { category in
                             Label(category.title, systemImage: category.systemImage)

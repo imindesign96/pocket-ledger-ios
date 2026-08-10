@@ -10,8 +10,19 @@ final class ShoppingSessionManager: ObservableObject {
 
     let budgetMinor = 10_000
     private var activity: Activity<ShoppingSessionAttributes>?
+    private let simulatesActivity: Bool
+
+    init(simulatesActivity: Bool = false) {
+        self.simulatesActivity = simulatesActivity
+    }
 
     func start() async {
+        if simulatesActivity {
+            currentTotalMinor = 0
+            itemCount = 0
+            isActive = true
+            return
+        }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
             errorMessage = "Live Activities are disabled on this device."
             return
@@ -48,6 +59,10 @@ final class ShoppingSessionManager: ObservableObject {
 
     func end() async {
         guard isActive else { return }
+        if simulatesActivity {
+            isActive = false
+            return
+        }
         let state = contentState(isComplete: true)
         await activity?.end(
             ActivityContent(state: state, staleDate: nil),
@@ -71,4 +86,3 @@ final class ShoppingSessionManager: ObservableObject {
         )
     }
 }
-

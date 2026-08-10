@@ -56,7 +56,7 @@
       <Testables>
          <TestableReference
             skipped = "NO"
-            parallelizable = "YES">
+            parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "595D2E0D106D9F8DCF296BB0"
@@ -67,12 +67,23 @@
          </TestableReference>
          <TestableReference
             skipped = "NO"
-            parallelizable = "YES">
+            parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "6FF0FB83274925A67C387267"
                BuildableName = "PocketLedgerIntegrationTests.xctest"
                BlueprintName = "PocketLedgerIntegrationTests"
+               ReferencedContainer = "container:PocketLedger.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "4743CA557A22804291F6F346"
+               BuildableName = "PocketLedgerUITests.xctest"
+               BlueprintName = "PocketLedgerUITests"
                ReferencedContainer = "container:PocketLedger.xcodeproj">
             </BuildableReference>
          </TestableReference>

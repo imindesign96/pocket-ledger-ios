@@ -8,17 +8,24 @@ struct PocketLedgerApp: App {
 
     init() {
         do {
+            let isUITesting = ProcessInfo.processInfo.arguments.contains("--ui-testing")
             let schema = Schema([
                 ExpenseRecord.self,
                 PendingMutationRecord.self,
                 SyncConflictRecord.self,
             ])
-            let configuration = ModelConfiguration(schema: schema)
+            let configuration = ModelConfiguration(
+                schema: schema,
+                isStoredInMemoryOnly: isUITesting
+            )
             modelContainer = try ModelContainer(
                 for: schema,
                 configurations: [configuration]
             )
-            environment = AppEnvironment.make(modelContext: modelContainer.mainContext)
+            environment = AppEnvironment.make(
+                modelContext: modelContainer.mainContext,
+                isUITesting: isUITesting
+            )
         } catch {
             fatalError("Could not create PocketLedger store: \(error)")
         }

@@ -1,5 +1,11 @@
 import Foundation
 
+struct CategorySpending: Identifiable {
+    let category: ExpenseCategory
+    let amountMinor: Int
+    var id: ExpenseCategory { category }
+}
+
 @MainActor
 final class DashboardViewModel: ObservableObject {
     enum State: Equatable {
@@ -37,6 +43,17 @@ final class DashboardViewModel: ObservableObject {
 
     var pendingCount: Int {
         expenses.count { $0.syncState == .pending }
+    }
+
+    var categorySpending: [CategorySpending] {
+        Dictionary(grouping: expenses, by: \.category)
+            .map { category, expenses in
+                CategorySpending(
+                    category: category,
+                    amountMinor: expenses.reduce(0) { $0 + $1.amountMinor }
+                )
+            }
+            .sorted { $0.amountMinor > $1.amountMinor }
     }
 
     func load() async {

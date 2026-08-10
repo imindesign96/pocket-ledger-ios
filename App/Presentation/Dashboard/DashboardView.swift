@@ -1,3 +1,4 @@
+import Charts
 import SwiftUI
 
 struct DashboardView: View {
@@ -106,6 +107,25 @@ struct DashboardView: View {
                         : "icloud"
                 )
                 .foregroundStyle(viewModel.conflictCount > 0 ? .orange : .secondary)
+            }
+
+            Section("By category") {
+                Chart(viewModel.categorySpending) { item in
+                    BarMark(
+                        x: .value("Amount", item.amountMinor),
+                        y: .value("Category", item.category.title)
+                    )
+                    .foregroundStyle(.indigo.gradient)
+                    .annotation(position: .trailing) {
+                        Text(CurrencyFormatter.string(
+                            amountMinor: item.amountMinor,
+                            currencyCode: "JPY"
+                        ))
+                        .font(.caption2)
+                    }
+                }
+                .frame(height: 180)
+                .accessibilityIdentifier("category.chart")
             }
 
             Section("Recent expenses") {

@@ -57,7 +57,7 @@ struct ReceiptCaptureFlowView: View {
     let onFailure: (Error) -> Void
 
     var body: some View {
-        if VNDocumentCameraViewController.isSupported {
+        if canUseDocumentCamera {
             ReceiptScannerView(
                 onComplete: onImages,
                 onCancel: onCancel,
@@ -73,6 +73,7 @@ struct ReceiptCaptureFlowView: View {
                 } actions: {
                     Button("Use Sample Receipt", action: onDemo)
                         .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("receipt.sample.button")
                 }
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
@@ -82,5 +83,9 @@ struct ReceiptCaptureFlowView: View {
             }
         }
     }
-}
 
+    private var canUseDocumentCamera: Bool {
+        VNDocumentCameraViewController.isSupported
+            && !ProcessInfo.processInfo.arguments.contains("--ui-testing")
+    }
+}
