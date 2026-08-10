@@ -19,6 +19,8 @@ The commit history is intentionally incremental. Each checkpoint should build, h
 - Receipt parsing with confidence-aware human review
 - Authenticated sync API with cursor pagination and idempotent mutation batches
 - Optimistic concurrency with explicit conflict records
+- Keychain-backed credentials and LocalAuthentication app lock
+- StoreKit 2 entitlement verification, purchase, restore, and transaction observation
 
 ## Generate and run
 

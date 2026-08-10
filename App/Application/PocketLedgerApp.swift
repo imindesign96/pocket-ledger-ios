@@ -26,8 +26,38 @@ struct PocketLedgerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            AppRootView(environment: environment)
+            ProtectedRootView(environment: environment)
                 .modelContainer(modelContainer)
+        }
+    }
+}
+
+private struct ProtectedRootView: View {
+    let environment: AppEnvironment
+
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var lockController: AppLockController
+
+    init(environment: AppEnvironment) {
+        self.environment = environment
+        _lockController = StateObject(wrappedValue: environment.appLockController)
+    }
+
+    var body: some View {
+        Group {
+            if lockController.isUnlocked {
+                AppRootView(environment: environment)
+            } else {
+                AppLockedView(controller: lockController)
+            }
+        }
+        .task { await lockController.unlockIfNeeded() }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .background {
+                lockController.lockForBackground()
+            } else if newPhase == .active {
+                Task { await lockController.unlockIfNeeded() }
+            }
         }
     }
 }
@@ -57,22 +87,14 @@ private struct AppRootView: View {
             }
 
             NavigationStack {
-                SettingsPlaceholderView()
+                SettingsView(
+                    lockController: environment.appLockController,
+                    premiumStore: environment.premiumStore
+                )
             }
             .tabItem {
                 Label("Settings", systemImage: "gearshape.fill")
             }
         }
-    }
-}
-
-private struct SettingsPlaceholderView: View {
-    var body: some View {
-        ContentUnavailableView {
-            Label("Settings", systemImage: "lock.shield")
-        } description: {
-            Text("Security, sync, export, and premium controls arrive in later checkpoints.")
-        }
-        .navigationTitle("Settings")
     }
 }
