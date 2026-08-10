@@ -2,6 +2,35 @@ import XCTest
 @testable import PocketLedger
 
 final class ExpenseDomainTests: XCTestCase {
+    func testReceiptParserPrefersLabelledTotalAndReadsJapaneseDate() throws {
+        let draft = ReceiptParser().parse(lines: [
+            RecognizedTextLine(text: "TOKYO STORE", confidence: 0.96),
+            RecognizedTextLine(text: "2026年8月11日", confidence: 0.91),
+            RecognizedTextLine(text: "小計 ¥1,200", confidence: 0.90),
+            RecognizedTextLine(text: "合計 ¥1,320", confidence: 0.98),
+        ])
+
+        XCTAssertEqual(draft.merchantName, "TOKYO STORE")
+        XCTAssertEqual(draft.totalMinor, 1_320)
+        let components = Calendar(identifier: .gregorian).dateComponents(
+            [.year, .month, .day],
+            from: try XCTUnwrap(draft.purchasedAt)
+        )
+        XCTAssertEqual(components.year, 2026)
+        XCTAssertEqual(components.month, 8)
+        XCTAssertEqual(components.day, 11)
+    }
+
+    func testReceiptParserFallsBackToLastAmount() {
+        let draft = ReceiptParser().parse(lines: [
+            RecognizedTextLine(text: "CAFE", confidence: 0.9),
+            RecognizedTextLine(text: "Coffee 500", confidence: 0.8),
+            RecognizedTextLine(text: "550", confidence: 0.85),
+        ])
+
+        XCTAssertEqual(draft.totalMinor, 550)
+    }
+
     func testMonthlyTotalUsesIntegerMinorUnits() async throws {
         let repository = await InMemoryExpenseRepository(expenses: [
             Expense(merchantName: "A", amountMinor: 1_250, category: .food),
@@ -31,4 +60,3 @@ final class ExpenseDomainTests: XCTestCase {
         XCTAssertEqual(expenses.first?.amountMinor, 800)
     }
 }
-

@@ -14,6 +14,9 @@ The commit history is intentionally incremental. Each checkpoint should build, h
 - SwiftData persistence with an offline mutation queue
 - Manual expense entry that updates local state immediately
 - In-memory SwiftData integration tests
+- VisionKit document camera with a Simulator fallback receipt
+- Vision OCR in Japanese, English, and Vietnamese
+- Receipt parsing with confidence-aware human review
 
 ## Generate and run
 

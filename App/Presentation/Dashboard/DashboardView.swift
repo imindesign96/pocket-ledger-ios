@@ -3,6 +3,12 @@ import SwiftUI
 struct DashboardView: View {
     @ObservedObject var viewModel: DashboardViewModel
     @State private var showsEditor = false
+    @State private var showsScanner = false
+    @State private var scannedDraft: ReceiptDraft?
+    @State private var scanError: String?
+    @State private var isProcessingReceipt = false
+
+    private let scanPipeline = ReceiptScanPipeline()
 
     var body: some View {
         Group {
@@ -22,11 +28,18 @@ struct DashboardView: View {
         .navigationTitle("PocketLedger")
         .task { await viewModel.load() }
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button {
+                    showsScanner = true
+                } label: {
+                    Label("Scan receipt", systemImage: "doc.viewfinder")
+                }
+                .accessibilityIdentifier("receipt.scan.button")
+
                 Button {
                     showsEditor = true
                 } label: {
-                    Label("Add expense", systemImage: "plus")
+                    Label("Add manually", systemImage: "plus")
                 }
                 .accessibilityIdentifier("expense.add.button")
             }
@@ -35,6 +48,37 @@ struct DashboardView: View {
             ExpenseEditorView { expense in
                 await viewModel.save(expense)
             }
+        }
+        .sheet(isPresented: $showsScanner) {
+            ReceiptCaptureFlowView(
+                onImages: processReceipt,
+                onDemo: useDemoReceipt,
+                onCancel: { showsScanner = false },
+                onFailure: { error in
+                    scanError = error.localizedDescription
+                    showsScanner = false
+                }
+            )
+        }
+        .sheet(item: $scannedDraft) { draft in
+            ExpenseEditorView(draft: draft) { expense in
+                await viewModel.save(expense)
+            }
+        }
+        .overlay {
+            if isProcessingReceipt {
+                ProgressView("Reading receipt…")
+                    .padding()
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+            }
+        }
+        .alert("Receipt scan failed", isPresented: Binding(
+            get: { scanError != nil },
+            set: { if !$0 { scanError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(scanError ?? "Unknown error")
         }
     }
 
@@ -84,6 +128,30 @@ struct DashboardView: View {
             ),
             in: RoundedRectangle(cornerRadius: 22)
         )
+    }
+
+    private func processReceipt(_ images: [UIImage]) {
+        showsScanner = false
+        isProcessingReceipt = true
+        Task {
+            do {
+                scannedDraft = try await scanPipeline.process(images: images)
+            } catch {
+                scanError = error.localizedDescription
+            }
+            isProcessingReceipt = false
+        }
+    }
+
+    private func useDemoReceipt() {
+        showsScanner = false
+        scannedDraft = ReceiptParser().parse(lines: [
+            RecognizedTextLine(text: "SHIBUYA MARKET", confidence: 0.98),
+            RecognizedTextLine(text: "2026/08/11 18:42", confidence: 0.94),
+            RecognizedTextLine(text: "Coffee 620", confidence: 0.91),
+            RecognizedTextLine(text: "Sandwich 780", confidence: 0.90),
+            RecognizedTextLine(text: "合計 ¥1,400", confidence: 0.99),
+        ])
     }
 }
 

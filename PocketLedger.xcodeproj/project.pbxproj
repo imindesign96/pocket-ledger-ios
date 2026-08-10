@@ -11,13 +11,18 @@
 		0C395C6F60066092F87BF49B /* SwiftDataExpenseRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0863FECDBA37962C2CAF55E /* SwiftDataExpenseRepositoryTests.swift */; };
 		19190E697F4BCFDDAE4FBC4A /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D5D6B739D98415CA6C1E0AE /* AppEnvironment.swift */; };
 		3B4435C9ABAFB0F537A888AB /* SwiftDataExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 946F3582DFA80341CD30F172 /* SwiftDataExpenseRepository.swift */; };
+		3C86E93FB81FD66FB0BFE366 /* ReceiptScanPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = C783E096E4348B8CF6F58C73 /* ReceiptScanPipeline.swift */; };
 		40BA7EA968191DEF0FC44FFB /* ExpenseDomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9EF394BFD605A04C2C2870 /* ExpenseDomainTests.swift */; };
+		586D7C4A7DD5FD9BEF2E6325 /* ReceiptDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3944C6A423A5A7BD455107E1 /* ReceiptDraft.swift */; };
 		5B98044DDF76D5A932B23E0D /* PendingMutationRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F4DF8C4DF94116F51E7B116 /* PendingMutationRecord.swift */; };
 		604D7370E9BE86E9F0C5608E /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64318AABAECD75FA5F516484 /* DashboardView.swift */; };
 		72533EAACB67957F0AABB6AE /* Expense.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1049ADDE0330F1E15DEFA /* Expense.swift */; };
 		743A4A55C663A813C06C304E /* ExpenseUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97C26000985E0375190DA6EE /* ExpenseUseCases.swift */; };
 		8B1D0A759FF893CC1D2E45F4 /* PocketLedgerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE15F7C5F7444ED62EEDA060 /* PocketLedgerApp.swift */; };
+		9048D7F344DD6E69AA3BCA08 /* ReceiptScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80A3B2B7C9BF50B59CB6282 /* ReceiptScannerView.swift */; };
+		B0DAFBC2E697B5EAA8D7576E /* VisionReceiptRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3770A031A884234C412DEDB /* VisionReceiptRecognizer.swift */; };
 		B5ECB08A84562B18F5BD1803 /* InMemoryExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0ECF5E70D99E4EA981265A8 /* InMemoryExpenseRepository.swift */; };
+		D06B77DD9B1BDAC7A8B8A920 /* ReceiptParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A2470EF84CDBE8BB8E0252 /* ReceiptParser.swift */; };
 		D67606D2E906924B987C30B6 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E317CAEE6D864BD56690550 /* DashboardViewModel.swift */; };
 		DDFBD287E656895D8C20436F /* ExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746942EA63E4AFCF1985FAB7 /* ExpenseRepository.swift */; };
 		F4D92A5CF5DF43CB0DA7E4F5 /* ExpenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85C8932E934F7F751FB60A87 /* ExpenseRecord.swift */; };
@@ -44,6 +49,7 @@
 		1F4DF8C4DF94116F51E7B116 /* PendingMutationRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingMutationRecord.swift; sourceTree = "<group>"; };
 		1F9EF394BFD605A04C2C2870 /* ExpenseDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseDomainTests.swift; sourceTree = "<group>"; };
 		3812E8ED3AEE64B47E853801 /* PocketLedgerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PocketLedgerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3944C6A423A5A7BD455107E1 /* ReceiptDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptDraft.swift; sourceTree = "<group>"; };
 		3B12CB6141E29918C086B64C /* ExpenseEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseEditorView.swift; sourceTree = "<group>"; };
 		64318AABAECD75FA5F516484 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		6D5D6B739D98415CA6C1E0AE /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
@@ -53,9 +59,13 @@
 		97C26000985E0375190DA6EE /* ExpenseUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseUseCases.swift; sourceTree = "<group>"; };
 		9E317CAEE6D864BD56690550 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
 		B0ECF5E70D99E4EA981265A8 /* InMemoryExpenseRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryExpenseRepository.swift; sourceTree = "<group>"; };
+		C783E096E4348B8CF6F58C73 /* ReceiptScanPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptScanPipeline.swift; sourceTree = "<group>"; };
+		C80A3B2B7C9BF50B59CB6282 /* ReceiptScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptScannerView.swift; sourceTree = "<group>"; };
+		C8A2470EF84CDBE8BB8E0252 /* ReceiptParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptParser.swift; sourceTree = "<group>"; };
 		D0A1049ADDE0330F1E15DEFA /* Expense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Expense.swift; sourceTree = "<group>"; };
 		DD9822713DB07B522BCE140F /* PocketLedgerIntegrationTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PocketLedgerIntegrationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DE15F7C5F7444ED62EEDA060 /* PocketLedgerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketLedgerApp.swift; sourceTree = "<group>"; };
+		E3770A031A884234C412DEDB /* VisionReceiptRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionReceiptRecognizer.swift; sourceTree = "<group>"; };
 		F0863FECDBA37962C2CAF55E /* SwiftDataExpenseRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataExpenseRepositoryTests.swift; sourceTree = "<group>"; };
 		F9ED5A610368DC13CBA39935 /* PocketLedger.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PocketLedger.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -67,9 +77,18 @@
 				4BF51BCE8780056C30CB82C7 /* Application */,
 				5EAA82CC3C925F28FA870642 /* Data */,
 				A9CC08767489BDEFE0319A43 /* Domain */,
+				73E4AAACB992494C7DE28313 /* Platform */,
 				97D3FC9A7B360D9F99487C35 /* Presentation */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		13332DB2F12FB26DE7176BA8 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				C8A2470EF84CDBE8BB8E0252 /* ReceiptParser.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		48F46BACD54698E4392F3DBB = {
@@ -107,6 +126,14 @@
 			path = Data;
 			sourceTree = "<group>";
 		};
+		73E4AAACB992494C7DE28313 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				D79972393E558B9642EDEBA2 /* Vision */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
 		771BF719B7694A11DC76B07C /* Unit */ = {
 			isa = PBXGroup;
 			children = (
@@ -138,6 +165,7 @@
 			children = (
 				AC571519C570ABC2FA5786F7 /* Models */,
 				FC056F8D2C57BDC03212084D /* Repositories */,
+				13332DB2F12FB26DE7176BA8 /* Services */,
 				FB434A9F5C192A0D6FAB31F8 /* UseCases */,
 			);
 			path = Domain;
@@ -155,6 +183,7 @@
 			isa = PBXGroup;
 			children = (
 				D0A1049ADDE0330F1E15DEFA /* Expense.swift */,
+				3944C6A423A5A7BD455107E1 /* ReceiptDraft.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -175,6 +204,16 @@
 				946F3582DFA80341CD30F172 /* SwiftDataExpenseRepository.swift */,
 			);
 			path = Repositories;
+			sourceTree = "<group>";
+		};
+		D79972393E558B9642EDEBA2 /* Vision */ = {
+			isa = PBXGroup;
+			children = (
+				C80A3B2B7C9BF50B59CB6282 /* ReceiptScannerView.swift */,
+				C783E096E4348B8CF6F58C73 /* ReceiptScanPipeline.swift */,
+				E3770A031A884234C412DEDB /* VisionReceiptRecognizer.swift */,
+			);
+			path = Vision;
 			sourceTree = "<group>";
 		};
 		F070882F1B055A76200AB86C /* Tests */ = {
@@ -336,7 +375,12 @@
 				B5ECB08A84562B18F5BD1803 /* InMemoryExpenseRepository.swift in Sources */,
 				5B98044DDF76D5A932B23E0D /* PendingMutationRecord.swift in Sources */,
 				8B1D0A759FF893CC1D2E45F4 /* PocketLedgerApp.swift in Sources */,
+				586D7C4A7DD5FD9BEF2E6325 /* ReceiptDraft.swift in Sources */,
+				D06B77DD9B1BDAC7A8B8A920 /* ReceiptParser.swift in Sources */,
+				3C86E93FB81FD66FB0BFE366 /* ReceiptScanPipeline.swift in Sources */,
+				9048D7F344DD6E69AA3BCA08 /* ReceiptScannerView.swift in Sources */,
 				3B4435C9ABAFB0F537A888AB /* SwiftDataExpenseRepository.swift in Sources */,
+				B0DAFBC2E697B5EAA8D7576E /* VisionReceiptRecognizer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
