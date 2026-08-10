@@ -1,0 +1,32 @@
+format_version: "14"
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+
+workflows:
+  primary:
+    steps:
+      - git-clone@8: {}
+      - script@1:
+          title: Test backend
+          inputs:
+            - content: |-
+                set -euo pipefail
+                npm --prefix backend test
+      - script@1:
+          title: Install XcodeGen
+          inputs:
+            - content: brew install xcodegen
+      - script@1:
+          title: Test iOS app
+          inputs:
+            - content: ./scripts/run_ios_tests.sh
+
+  testflight:
+    steps:
+      - git-clone@8: {}
+      - script@1:
+          title: Build and upload with fastlane
+          inputs:
+            - content: |-
+                set -euo pipefail
+                bundle install
+                bundle exec fastlane ios beta

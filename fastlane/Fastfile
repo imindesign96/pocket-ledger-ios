@@ -1,0 +1,25 @@
+default_platform(:ios)
+opt_out_usage
+
+platform :ios do
+  desc "Run backend and iOS verification"
+  lane :tests do
+    sh("npm --prefix backend test")
+    sh("./scripts/run_ios_tests.sh")
+  end
+
+  desc "Build and upload a signed archive to TestFlight"
+  lane :beta do
+    setup_ci if ENV["CI"]
+    increment_build_number(
+      xcodeproj: "PocketLedger.xcodeproj",
+      build_number: ENV.fetch("BITRISE_BUILD_NUMBER", Time.now.to_i.to_s)
+    )
+    build_app(
+      workspace: "PocketLedger.xcworkspace",
+      scheme: "PocketLedger",
+      export_method: "app-store"
+    )
+    upload_to_testflight(skip_waiting_for_build_processing: true)
+  end
+end
