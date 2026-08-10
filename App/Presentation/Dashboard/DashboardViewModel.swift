@@ -18,11 +18,17 @@ final class DashboardViewModel: ObservableObject {
     private let loadExpenses: LoadExpensesUseCase
     private let saveExpense: SaveExpenseUseCase
     private let syncEngine: SyncEngine?
+    private let snapshotStore: LedgerSnapshotStore?
 
-    init(repository: any ExpenseRepository, syncEngine: SyncEngine? = nil) {
+    init(
+        repository: any ExpenseRepository,
+        syncEngine: SyncEngine? = nil,
+        snapshotStore: LedgerSnapshotStore? = nil
+    ) {
         loadExpenses = LoadExpensesUseCase(repository: repository)
         saveExpense = SaveExpenseUseCase(repository: repository)
         self.syncEngine = syncEngine
+        self.snapshotStore = snapshotStore
     }
 
     var monthlyTotalMinor: Int {
@@ -38,6 +44,7 @@ final class DashboardViewModel: ObservableObject {
         state = .loading
         do {
             expenses = try await loadExpenses()
+            snapshotStore?.save(expenses: expenses)
             state = .loaded
             await synchronize()
         } catch {
@@ -49,6 +56,7 @@ final class DashboardViewModel: ObservableObject {
         do {
             try await saveExpense(expense)
             expenses = try await loadExpenses()
+            snapshotStore?.save(expenses: expenses)
             await synchronize()
         } catch {
             state = .failed(error.localizedDescription)
@@ -64,6 +72,7 @@ final class DashboardViewModel: ObservableObject {
         do {
             let summary = try await syncEngine.synchronize()
             expenses = try await loadExpenses()
+            snapshotStore?.save(expenses: expenses)
             conflictCount = summary.conflictCount
             syncMessage = summary.conflictCount > 0
                 ? "\(summary.conflictCount) conflict needs review"

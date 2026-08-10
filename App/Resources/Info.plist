@@ -29,6 +29,8 @@
 	<string>Scan receipts to create expenses without manual entry.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Protect your financial data with Face ID.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

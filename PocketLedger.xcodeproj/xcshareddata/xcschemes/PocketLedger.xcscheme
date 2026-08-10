@@ -21,6 +21,20 @@
                ReferencedContainer = "container:PocketLedger.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7A5292695FCE2DF13B609C36"
+               BuildableName = "PocketLedgerWidget.appex"
+               BlueprintName = "PocketLedgerWidget"
+               ReferencedContainer = "container:PocketLedger.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

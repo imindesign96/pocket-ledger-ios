@@ -7,6 +7,8 @@ struct AppEnvironment {
     let syncEngine: SyncEngine
     let appLockController: AppLockController
     let premiumStore: PremiumStore
+    let shoppingSessionManager: ShoppingSessionManager
+    let snapshotStore: LedgerSnapshotStore
 
     static func make(modelContext: ModelContext) -> AppEnvironment {
         let processInfo = ProcessInfo.processInfo
@@ -29,7 +31,9 @@ struct AppEnvironment {
                 )
             ),
             appLockController: AppLockController(),
-            premiumStore: PremiumStore()
+            premiumStore: PremiumStore(),
+            shoppingSessionManager: ShoppingSessionManager(),
+            snapshotStore: LedgerSnapshotStore()
         )
     }
 }

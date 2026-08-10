@@ -23,6 +23,7 @@ targets:
       - path: App
         excludes:
           - Resources
+      - path: Shared
     info:
       path: App/Resources/Info.plist
       properties:
@@ -32,11 +33,42 @@ targets:
         NSFaceIDUsageDescription: Protect your financial data with Face ID.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        NSSupportsLiveActivities: true
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.imindesign96.PocketLedger
+    entitlements:
+      path: App/Resources/PocketLedger.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.imindesign96.PocketLedger.shared
+    dependencies:
+      - target: PocketLedgerWidget
+        embed: true
+
+  PocketLedgerWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/PocketLedgerWidget
+      - path: Shared
+    info:
+      path: Extensions/PocketLedgerWidget/Info.plist
+      properties:
+        CFBundleDisplayName: PocketLedger Widget
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Extensions/PocketLedgerWidget/PocketLedgerWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.imindesign96.PocketLedger.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.imindesign96.PocketLedger.Widget
+        SKIP_INSTALL: true
 
   PocketLedgerTests:
     type: bundle.unit-test
@@ -59,6 +91,7 @@ schemes:
     build:
       targets:
         PocketLedger: all
+        PocketLedgerWidget: all
     run:
       config: Debug
     test:

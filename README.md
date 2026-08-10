@@ -21,6 +21,8 @@ The commit history is intentionally incremental. Each checkpoint should build, h
 - Optimistic concurrency with explicit conflict records
 - Keychain-backed credentials and LocalAuthentication app lock
 - StoreKit 2 entitlement verification, purchase, restore, and transaction observation
+- App Group summary widget and ActivityKit shopping budget
+- App Intent quick entry routed through the same offline repository
 
 ## Generate and run
 

@@ -72,7 +72,8 @@ private struct AppRootView: View {
         _dashboardViewModel = StateObject(
             wrappedValue: DashboardViewModel(
                 repository: environment.expenseRepository,
-                syncEngine: environment.syncEngine
+                syncEngine: environment.syncEngine,
+                snapshotStore: environment.snapshotStore
             )
         )
     }
@@ -87,6 +88,13 @@ private struct AppRootView: View {
             }
 
             NavigationStack {
+                ShoppingSessionView(manager: environment.shoppingSessionManager)
+            }
+            .tabItem {
+                Label("Shopping", systemImage: "cart.fill")
+            }
+
+            NavigationStack {
                 SettingsView(
                     lockController: environment.appLockController,
                     premiumStore: environment.premiumStore
@@ -96,5 +104,17 @@ private struct AppRootView: View {
                 Label("Settings", systemImage: "gearshape.fill")
             }
         }
+        .task { await consumeQuickExpenseIfNeeded() }
+    }
+
+    private func consumeQuickExpenseIfNeeded() async {
+        guard let quickExpense = QuickExpenseInbox.take() else { return }
+        await dashboardViewModel.save(
+            Expense(
+                merchantName: quickExpense.merchantName,
+                amountMinor: quickExpense.amountMinor,
+                category: quickExpense.category
+            )
+        )
     }
 }

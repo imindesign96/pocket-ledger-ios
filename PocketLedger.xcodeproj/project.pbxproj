@@ -12,28 +12,36 @@
 		0C395C6F60066092F87BF49B /* SwiftDataExpenseRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0863FECDBA37962C2CAF55E /* SwiftDataExpenseRepositoryTests.swift */; };
 		19190E697F4BCFDDAE4FBC4A /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D5D6B739D98415CA6C1E0AE /* AppEnvironment.swift */; };
 		1BD1C643FAF70F8F81AE2F59 /* SwiftDataSyncStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB32EDD80CCE7639A01CCB61 /* SwiftDataSyncStore.swift */; };
+		2736297B032506D100BBE8E8 /* LedgerShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE29B882AE4937363290DA2 /* LedgerShared.swift */; };
 		328B4B4ABA84D83F107F6B59 /* AppLockController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6501141BA1959062E2863F3D /* AppLockController.swift */; };
 		35BA6C77BAC16B90C7219AB1 /* SyncAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D68C78F40B688C58E61919 /* SyncAPIClient.swift */; };
 		3B4435C9ABAFB0F537A888AB /* SwiftDataExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 946F3582DFA80341CD30F172 /* SwiftDataExpenseRepository.swift */; };
 		3C86E93FB81FD66FB0BFE366 /* ReceiptScanPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = C783E096E4348B8CF6F58C73 /* ReceiptScanPipeline.swift */; };
 		40BA7EA968191DEF0FC44FFB /* ExpenseDomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9EF394BFD605A04C2C2870 /* ExpenseDomainTests.swift */; };
+		54537466135FE1EC15205D8E /* PocketLedgerWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11427B43B7663012B4BCB2A1 /* PocketLedgerWidgetBundle.swift */; };
 		586D7C4A7DD5FD9BEF2E6325 /* ReceiptDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3944C6A423A5A7BD455107E1 /* ReceiptDraft.swift */; };
 		5B98044DDF76D5A932B23E0D /* PendingMutationRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F4DF8C4DF94116F51E7B116 /* PendingMutationRecord.swift */; };
 		604D7370E9BE86E9F0C5608E /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64318AABAECD75FA5F516484 /* DashboardView.swift */; };
+		66C7845EFC9EEAB639F5E30F /* ShoppingSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFE570CD92346DAB206A52E /* ShoppingSessionView.swift */; };
+		7024768F44D689CEBA30B4C3 /* QuickExpenseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D480FCB058F4B0D79A6FDB /* QuickExpenseIntent.swift */; };
 		72533EAACB67957F0AABB6AE /* Expense.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1049ADDE0330F1E15DEFA /* Expense.swift */; };
 		72CCCC989A38DBA80FC52BE0 /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3B279747EFC5BB2A86C868 /* SyncEngine.swift */; };
 		743A4A55C663A813C06C304E /* ExpenseUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97C26000985E0375190DA6EE /* ExpenseUseCases.swift */; };
 		8B1D0A759FF893CC1D2E45F4 /* PocketLedgerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE15F7C5F7444ED62EEDA060 /* PocketLedgerApp.swift */; };
+		8EEEF4914C8435E45C499E9F /* LedgerSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FC213F09AD3904569C7A1EE /* LedgerSnapshotStore.swift */; };
 		9048D7F344DD6E69AA3BCA08 /* ReceiptScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80A3B2B7C9BF50B59CB6282 /* ReceiptScannerView.swift */; };
 		A4EA3D35F27EBD826163BC29 /* PremiumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AACE35DDEE644101B3D19A1 /* PremiumStore.swift */; };
 		AA4941C68E25D401C899B2FB /* AppLockedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A4B0188425796B29091DDB0 /* AppLockedView.swift */; };
 		AFD1A02BB3276EC35FCEAC45 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 987A1A25D8DA6E8CA788D3A1 /* SettingsView.swift */; };
 		B0DAFBC2E697B5EAA8D7576E /* VisionReceiptRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3770A031A884234C412DEDB /* VisionReceiptRecognizer.swift */; };
 		B5ECB08A84562B18F5BD1803 /* InMemoryExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0ECF5E70D99E4EA981265A8 /* InMemoryExpenseRepository.swift */; };
+		C4C7EE19558A9D4A5430A1A6 /* ShoppingSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB187AE1F9BB93A5341D4D59 /* ShoppingSessionManager.swift */; };
 		D06B77DD9B1BDAC7A8B8A920 /* ReceiptParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A2470EF84CDBE8BB8E0252 /* ReceiptParser.swift */; };
 		D67606D2E906924B987C30B6 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E317CAEE6D864BD56690550 /* DashboardViewModel.swift */; };
+		D6780D18A40217FB4A38A81E /* PocketLedgerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C42E3598F3EB05F5D1E714B2 /* PocketLedgerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DDFBD287E656895D8C20436F /* ExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746942EA63E4AFCF1985FAB7 /* ExpenseRepository.swift */; };
 		E7C5F41F4625C2DDB3D3EC52 /* SyncConflictRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E03111B2D505E5720D56AB5 /* SyncConflictRecord.swift */; };
+		EC7E6C3A1BF52EC55930BE7D /* LedgerShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE29B882AE4937363290DA2 /* LedgerShared.swift */; };
 		F1C742E3F13791A2B43C6561 /* SyncDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 583FE191187CAB9437A87EAC /* SyncDTO.swift */; };
 		F4D92A5CF5DF43CB0DA7E4F5 /* ExpenseRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85C8932E934F7F751FB60A87 /* ExpenseRecord.swift */; };
 /* End PBXBuildFile section */
@@ -53,15 +61,42 @@
 			remoteGlobalIDString = 776A03A7D42BAF7E1DE803A9;
 			remoteInfo = PocketLedger;
 		};
+		B17D1C81EAA73213811F40F5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5820CA430B95115D57A4E8D0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A5292695FCE2DF13B609C36;
+			remoteInfo = PocketLedgerWidget;
+		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		6719CFD254C540B044348DBA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D6780D18A40217FB4A38A81E /* PocketLedgerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		11427B43B7663012B4BCB2A1 /* PocketLedgerWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketLedgerWidgetBundle.swift; sourceTree = "<group>"; };
+		16DAA22E6E106DF44FEF40DE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1F4DF8C4DF94116F51E7B116 /* PendingMutationRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingMutationRecord.swift; sourceTree = "<group>"; };
 		1F9EF394BFD605A04C2C2870 /* ExpenseDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseDomainTests.swift; sourceTree = "<group>"; };
+		2FC213F09AD3904569C7A1EE /* LedgerSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerSnapshotStore.swift; sourceTree = "<group>"; };
 		3812E8ED3AEE64B47E853801 /* PocketLedgerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PocketLedgerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3944C6A423A5A7BD455107E1 /* ReceiptDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptDraft.swift; sourceTree = "<group>"; };
 		3B12CB6141E29918C086B64C /* ExpenseEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseEditorView.swift; sourceTree = "<group>"; };
+		3EE29B882AE4937363290DA2 /* LedgerShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerShared.swift; sourceTree = "<group>"; };
+		4DFE570CD92346DAB206A52E /* ShoppingSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingSessionView.swift; sourceTree = "<group>"; };
 		51D68C78F40B688C58E61919 /* SyncAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncAPIClient.swift; sourceTree = "<group>"; };
+		58041B8E574C3C5BC900342A /* PocketLedgerWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PocketLedgerWidget.entitlements; sourceTree = "<group>"; };
 		583FE191187CAB9437A87EAC /* SyncDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncDTO.swift; sourceTree = "<group>"; };
 		5E03111B2D505E5720D56AB5 /* SyncConflictRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncConflictRecord.swift; sourceTree = "<group>"; };
 		64318AABAECD75FA5F516484 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
@@ -79,6 +114,9 @@
 		9E317CAEE6D864BD56690550 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
 		AB32EDD80CCE7639A01CCB61 /* SwiftDataSyncStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataSyncStore.swift; sourceTree = "<group>"; };
 		B0ECF5E70D99E4EA981265A8 /* InMemoryExpenseRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryExpenseRepository.swift; sourceTree = "<group>"; };
+		BB187AE1F9BB93A5341D4D59 /* ShoppingSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingSessionManager.swift; sourceTree = "<group>"; };
+		C0D480FCB058F4B0D79A6FDB /* QuickExpenseIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickExpenseIntent.swift; sourceTree = "<group>"; };
+		C42E3598F3EB05F5D1E714B2 /* PocketLedgerWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PocketLedgerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C783E096E4348B8CF6F58C73 /* ReceiptScanPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptScanPipeline.swift; sourceTree = "<group>"; };
 		C80A3B2B7C9BF50B59CB6282 /* ReceiptScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptScannerView.swift; sourceTree = "<group>"; };
 		C8A2470EF84CDBE8BB8E0252 /* ReceiptParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptParser.swift; sourceTree = "<group>"; };
@@ -103,6 +141,14 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		087E334C9DDB347EE6D9670E /* AppIntents */ = {
+			isa = PBXGroup;
+			children = (
+				C0D480FCB058F4B0D79A6FDB /* QuickExpenseIntent.swift */,
+			);
+			path = AppIntents;
+			sourceTree = "<group>";
+		};
 		13332DB2F12FB26DE7176BA8 /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -120,13 +166,31 @@
 			path = Security;
 			sourceTree = "<group>";
 		};
+		41E45DFC5AEBBE7F62D021BF /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3EE29B882AE4937363290DA2 /* LedgerShared.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		48F46BACD54698E4392F3DBB = {
 			isa = PBXGroup;
 			children = (
 				0864AEC8E1459471852FD14A /* App */,
+				4BF1E6D1ECE21D506542895D /* Extensions */,
+				41E45DFC5AEBBE7F62D021BF /* Shared */,
 				F070882F1B055A76200AB86C /* Tests */,
 				F400EF9313D565BBDA557E5F /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		4BF1E6D1ECE21D506542895D /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				F711DC5F92CFD161F5D4846E /* PocketLedgerWidget */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 		4BF51BCE8780056C30CB82C7 /* Application */ = {
@@ -159,6 +223,7 @@
 			children = (
 				81F3C53FCCE4C4E97FE73BFE /* API */,
 				D073BCD7DEC001ED3B749194 /* Repositories */,
+				F8B5A3A9D3DF0F309069405A /* Storage */,
 				AF63BF33846A946DD59EF675 /* SwiftData */,
 				6A3B9DAAE75DAC161C399275 /* Sync */,
 			);
@@ -176,6 +241,8 @@
 		73E4AAACB992494C7DE28313 /* Platform */ = {
 			isa = PBXGroup;
 			children = (
+				DC39C92C20B7A232C9DD9970 /* Activity */,
+				087E334C9DDB347EE6D9670E /* AppIntents */,
 				9365752C5C56CAC642EFB637 /* Security */,
 				F5C7CC9FABD24670ADE55728 /* StoreKit */,
 				D79972393E558B9642EDEBA2 /* Vision */,
@@ -225,6 +292,7 @@
 				5D5F0B72785D6A39AE433FFF /* ExpenseEditor */,
 				39FEB1060554A39B2F14623F /* Security */,
 				573BA2196D033BEBE8843C47 /* Settings */,
+				F5D1231DCD681788C2448E81 /* Shopping */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -286,6 +354,14 @@
 			path = Vision;
 			sourceTree = "<group>";
 		};
+		DC39C92C20B7A232C9DD9970 /* Activity */ = {
+			isa = PBXGroup;
+			children = (
+				BB187AE1F9BB93A5341D4D59 /* ShoppingSessionManager.swift */,
+			);
+			path = Activity;
+			sourceTree = "<group>";
+		};
 		F070882F1B055A76200AB86C /* Tests */ = {
 			isa = PBXGroup;
 			children = (
@@ -301,6 +377,7 @@
 				F9ED5A610368DC13CBA39935 /* PocketLedger.app */,
 				DD9822713DB07B522BCE140F /* PocketLedgerIntegrationTests.xctest */,
 				3812E8ED3AEE64B47E853801 /* PocketLedgerTests.xctest */,
+				C42E3598F3EB05F5D1E714B2 /* PocketLedgerWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -311,6 +388,32 @@
 				8AACE35DDEE644101B3D19A1 /* PremiumStore.swift */,
 			);
 			path = StoreKit;
+			sourceTree = "<group>";
+		};
+		F5D1231DCD681788C2448E81 /* Shopping */ = {
+			isa = PBXGroup;
+			children = (
+				4DFE570CD92346DAB206A52E /* ShoppingSessionView.swift */,
+			);
+			path = Shopping;
+			sourceTree = "<group>";
+		};
+		F711DC5F92CFD161F5D4846E /* PocketLedgerWidget */ = {
+			isa = PBXGroup;
+			children = (
+				16DAA22E6E106DF44FEF40DE /* Info.plist */,
+				58041B8E574C3C5BC900342A /* PocketLedgerWidget.entitlements */,
+				11427B43B7663012B4BCB2A1 /* PocketLedgerWidgetBundle.swift */,
+			);
+			path = PocketLedgerWidget;
+			sourceTree = "<group>";
+		};
+		F8B5A3A9D3DF0F309069405A /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				2FC213F09AD3904569C7A1EE /* LedgerSnapshotStore.swift */,
+			);
+			path = Storage;
 			sourceTree = "<group>";
 		};
 		FB434A9F5C192A0D6FAB31F8 /* UseCases */ = {
@@ -373,10 +476,12 @@
 			buildConfigurationList = 5E46A752094636BC84BBC305 /* Build configuration list for PBXNativeTarget "PocketLedger" */;
 			buildPhases = (
 				A7F15D58F6F85C797C47A34E /* Sources */,
+				6719CFD254C540B044348DBA /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D544C1FFA95F0EA722D7B975 /* PBXTargetDependency */,
 			);
 			name = PocketLedger;
 			packageProductDependencies = (
@@ -384,6 +489,23 @@
 			productName = PocketLedger;
 			productReference = F9ED5A610368DC13CBA39935 /* PocketLedger.app */;
 			productType = "com.apple.product-type.application";
+		};
+		7A5292695FCE2DF13B609C36 /* PocketLedgerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 43661C219B647C44B6F4CBC0 /* Build configuration list for PBXNativeTarget "PocketLedgerWidget" */;
+			buildPhases = (
+				39766021E0426D01C6E942AE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PocketLedgerWidget;
+			packageProductDependencies = (
+			);
+			productName = PocketLedgerWidget;
+			productReference = C42E3598F3EB05F5D1E714B2 /* PocketLedgerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -406,6 +528,10 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					7A5292695FCE2DF13B609C36 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = D899BE2A3D275EEE2141D59A /* Build configuration list for PBXProject "PocketLedger" */;
@@ -423,6 +549,7 @@
 			projectRoot = "";
 			targets = (
 				776A03A7D42BAF7E1DE803A9 /* PocketLedger */,
+				7A5292695FCE2DF13B609C36 /* PocketLedgerWidget */,
 				595D2E0D106D9F8DCF296BB0 /* PocketLedgerTests */,
 				6FF0FB83274925A67C387267 /* PocketLedgerIntegrationTests */,
 			);
@@ -430,6 +557,15 @@
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		39766021E0426D01C6E942AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC7E6C3A1BF52EC55930BE7D /* LedgerShared.swift in Sources */,
+				54537466135FE1EC15205D8E /* PocketLedgerWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		794BE2C78268281BB883FB3E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -454,14 +590,19 @@
 				743A4A55C663A813C06C304E /* ExpenseUseCases.swift in Sources */,
 				B5ECB08A84562B18F5BD1803 /* InMemoryExpenseRepository.swift in Sources */,
 				06E254C90EE74048DDC0CF01 /* KeychainStore.swift in Sources */,
+				2736297B032506D100BBE8E8 /* LedgerShared.swift in Sources */,
+				8EEEF4914C8435E45C499E9F /* LedgerSnapshotStore.swift in Sources */,
 				5B98044DDF76D5A932B23E0D /* PendingMutationRecord.swift in Sources */,
 				8B1D0A759FF893CC1D2E45F4 /* PocketLedgerApp.swift in Sources */,
 				A4EA3D35F27EBD826163BC29 /* PremiumStore.swift in Sources */,
+				7024768F44D689CEBA30B4C3 /* QuickExpenseIntent.swift in Sources */,
 				586D7C4A7DD5FD9BEF2E6325 /* ReceiptDraft.swift in Sources */,
 				D06B77DD9B1BDAC7A8B8A920 /* ReceiptParser.swift in Sources */,
 				3C86E93FB81FD66FB0BFE366 /* ReceiptScanPipeline.swift in Sources */,
 				9048D7F344DD6E69AA3BCA08 /* ReceiptScannerView.swift in Sources */,
 				AFD1A02BB3276EC35FCEAC45 /* SettingsView.swift in Sources */,
+				C4C7EE19558A9D4A5430A1A6 /* ShoppingSessionManager.swift in Sources */,
+				66C7845EFC9EEAB639F5E30F /* ShoppingSessionView.swift in Sources */,
 				3B4435C9ABAFB0F537A888AB /* SwiftDataExpenseRepository.swift in Sources */,
 				1BD1C643FAF70F8F81AE2F59 /* SwiftDataSyncStore.swift in Sources */,
 				35BA6C77BAC16B90C7219AB1 /* SyncAPIClient.swift in Sources */,
@@ -487,6 +628,11 @@
 			isa = PBXTargetDependency;
 			target = 776A03A7D42BAF7E1DE803A9 /* PocketLedger */;
 			targetProxy = 63451576BD44FEDDE9CF198E /* PBXContainerItemProxy */;
+		};
+		D544C1FFA95F0EA722D7B975 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7A5292695FCE2DF13B609C36 /* PocketLedgerWidget */;
+			targetProxy = B17D1C81EAA73213811F40F5 /* PBXContainerItemProxy */;
 		};
 		FF39EFED8E52326347778AE7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -516,6 +662,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/PocketLedger.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = App/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -532,6 +679,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/PocketLedger.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = App/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -637,6 +785,23 @@
 			};
 			name = Release;
 		};
+		D31ECC2D9EEA3F6AAB229F0C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/PocketLedgerWidget/PocketLedgerWidget.entitlements;
+				INFOPLIST_FILE = Extensions/PocketLedgerWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.imindesign96.PocketLedger.Widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		D36C56A1EDFCD558548A2AA0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -721,6 +886,23 @@
 			};
 			name = Debug;
 		};
+		F58264C00C5C16EDA650C472 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/PocketLedgerWidget/PocketLedgerWidget.entitlements;
+				INFOPLIST_FILE = Extensions/PocketLedgerWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.imindesign96.PocketLedger.Widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -738,6 +920,15 @@
 			buildConfigurations = (
 				0DF82E3763B83D39C965EBA9 /* Debug */,
 				9E3F97BF59438A6EB067927D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		43661C219B647C44B6F4CBC0 /* Build configuration list for PBXNativeTarget "PocketLedgerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F58264C00C5C16EDA650C472 /* Debug */,
+				D31ECC2D9EEA3F6AAB229F0C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
