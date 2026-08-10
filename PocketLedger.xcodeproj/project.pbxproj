@@ -1,0 +1,505 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		19190E697F4BCFDDAE4FBC4A /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D5D6B739D98415CA6C1E0AE /* AppEnvironment.swift */; };
+		40BA7EA968191DEF0FC44FFB /* ExpenseDomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9EF394BFD605A04C2C2870 /* ExpenseDomainTests.swift */; };
+		604D7370E9BE86E9F0C5608E /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64318AABAECD75FA5F516484 /* DashboardView.swift */; };
+		72533EAACB67957F0AABB6AE /* Expense.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1049ADDE0330F1E15DEFA /* Expense.swift */; };
+		743A4A55C663A813C06C304E /* ExpenseUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97C26000985E0375190DA6EE /* ExpenseUseCases.swift */; };
+		8B1D0A759FF893CC1D2E45F4 /* PocketLedgerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE15F7C5F7444ED62EEDA060 /* PocketLedgerApp.swift */; };
+		B5ECB08A84562B18F5BD1803 /* InMemoryExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0ECF5E70D99E4EA981265A8 /* InMemoryExpenseRepository.swift */; };
+		D67606D2E906924B987C30B6 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E317CAEE6D864BD56690550 /* DashboardViewModel.swift */; };
+		DDFBD287E656895D8C20436F /* ExpenseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746942EA63E4AFCF1985FAB7 /* ExpenseRepository.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1417F96FF0ED9D310AAC24D9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5820CA430B95115D57A4E8D0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 776A03A7D42BAF7E1DE803A9;
+			remoteInfo = PocketLedger;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1F9EF394BFD605A04C2C2870 /* ExpenseDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseDomainTests.swift; sourceTree = "<group>"; };
+		3812E8ED3AEE64B47E853801 /* PocketLedgerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PocketLedgerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		64318AABAECD75FA5F516484 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		6D5D6B739D98415CA6C1E0AE /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		746942EA63E4AFCF1985FAB7 /* ExpenseRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseRepository.swift; sourceTree = "<group>"; };
+		97C26000985E0375190DA6EE /* ExpenseUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseUseCases.swift; sourceTree = "<group>"; };
+		9E317CAEE6D864BD56690550 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		B0ECF5E70D99E4EA981265A8 /* InMemoryExpenseRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryExpenseRepository.swift; sourceTree = "<group>"; };
+		D0A1049ADDE0330F1E15DEFA /* Expense.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Expense.swift; sourceTree = "<group>"; };
+		DE15F7C5F7444ED62EEDA060 /* PocketLedgerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketLedgerApp.swift; sourceTree = "<group>"; };
+		F9ED5A610368DC13CBA39935 /* PocketLedger.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PocketLedger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0864AEC8E1459471852FD14A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4BF51BCE8780056C30CB82C7 /* Application */,
+				5EAA82CC3C925F28FA870642 /* Data */,
+				A9CC08767489BDEFE0319A43 /* Domain */,
+				97D3FC9A7B360D9F99487C35 /* Presentation */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		48F46BACD54698E4392F3DBB = {
+			isa = PBXGroup;
+			children = (
+				0864AEC8E1459471852FD14A /* App */,
+				F070882F1B055A76200AB86C /* Tests */,
+				F400EF9313D565BBDA557E5F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4BF51BCE8780056C30CB82C7 /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				6D5D6B739D98415CA6C1E0AE /* AppEnvironment.swift */,
+				DE15F7C5F7444ED62EEDA060 /* PocketLedgerApp.swift */,
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+		5EAA82CC3C925F28FA870642 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				D073BCD7DEC001ED3B749194 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		771BF719B7694A11DC76B07C /* Unit */ = {
+			isa = PBXGroup;
+			children = (
+				1F9EF394BFD605A04C2C2870 /* ExpenseDomainTests.swift */,
+			);
+			path = Unit;
+			sourceTree = "<group>";
+		};
+		9044AD243DE437CBFE86B915 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				64318AABAECD75FA5F516484 /* DashboardView.swift */,
+				9E317CAEE6D864BD56690550 /* DashboardViewModel.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		97D3FC9A7B360D9F99487C35 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				9044AD243DE437CBFE86B915 /* Dashboard */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		A9CC08767489BDEFE0319A43 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				AC571519C570ABC2FA5786F7 /* Models */,
+				FC056F8D2C57BDC03212084D /* Repositories */,
+				FB434A9F5C192A0D6FAB31F8 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		AC571519C570ABC2FA5786F7 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D0A1049ADDE0330F1E15DEFA /* Expense.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D073BCD7DEC001ED3B749194 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				B0ECF5E70D99E4EA981265A8 /* InMemoryExpenseRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		F070882F1B055A76200AB86C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				771BF719B7694A11DC76B07C /* Unit */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		F400EF9313D565BBDA557E5F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F9ED5A610368DC13CBA39935 /* PocketLedger.app */,
+				3812E8ED3AEE64B47E853801 /* PocketLedgerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FB434A9F5C192A0D6FAB31F8 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				97C26000985E0375190DA6EE /* ExpenseUseCases.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		FC056F8D2C57BDC03212084D /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				746942EA63E4AFCF1985FAB7 /* ExpenseRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		595D2E0D106D9F8DCF296BB0 /* PocketLedgerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 227820B06787D28ED3775EE7 /* Build configuration list for PBXNativeTarget "PocketLedgerTests" */;
+			buildPhases = (
+				C9FA484615A4B8CEDA314C0D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FF39EFED8E52326347778AE7 /* PBXTargetDependency */,
+			);
+			name = PocketLedgerTests;
+			packageProductDependencies = (
+			);
+			productName = PocketLedgerTests;
+			productReference = 3812E8ED3AEE64B47E853801 /* PocketLedgerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		776A03A7D42BAF7E1DE803A9 /* PocketLedger */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E46A752094636BC84BBC305 /* Build configuration list for PBXNativeTarget "PocketLedger" */;
+			buildPhases = (
+				A7F15D58F6F85C797C47A34E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PocketLedger;
+			packageProductDependencies = (
+			);
+			productName = PocketLedger;
+			productReference = F9ED5A610368DC13CBA39935 /* PocketLedger.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5820CA430B95115D57A4E8D0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					595D2E0D106D9F8DCF296BB0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					776A03A7D42BAF7E1DE803A9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D899BE2A3D275EEE2141D59A /* Build configuration list for PBXProject "PocketLedger" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 48F46BACD54698E4392F3DBB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F400EF9313D565BBDA557E5F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				776A03A7D42BAF7E1DE803A9 /* PocketLedger */,
+				595D2E0D106D9F8DCF296BB0 /* PocketLedgerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A7F15D58F6F85C797C47A34E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19190E697F4BCFDDAE4FBC4A /* AppEnvironment.swift in Sources */,
+				604D7370E9BE86E9F0C5608E /* DashboardView.swift in Sources */,
+				D67606D2E906924B987C30B6 /* DashboardViewModel.swift in Sources */,
+				72533EAACB67957F0AABB6AE /* Expense.swift in Sources */,
+				DDFBD287E656895D8C20436F /* ExpenseRepository.swift in Sources */,
+				743A4A55C663A813C06C304E /* ExpenseUseCases.swift in Sources */,
+				B5ECB08A84562B18F5BD1803 /* InMemoryExpenseRepository.swift in Sources */,
+				8B1D0A759FF893CC1D2E45F4 /* PocketLedgerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9FA484615A4B8CEDA314C0D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40BA7EA968191DEF0FC44FFB /* ExpenseDomainTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FF39EFED8E52326347778AE7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 776A03A7D42BAF7E1DE803A9 /* PocketLedger */;
+			targetProxy = 1417F96FF0ED9D310AAC24D9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		280D19E60FAEA9D48E9297B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.imindesign96.PocketLedger;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4C16FE258C6795E495256669 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.imindesign96.PocketLedger;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		77AC767C192856F4617ACCF8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.imindesign96.PocketLedgerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketLedger.app/PocketLedger";
+			};
+			name = Release;
+		};
+		7862CC7EBAE7F7B5EF882B74 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D36C56A1EDFCD558548A2AA0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.imindesign96.PocketLedgerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketLedger.app/PocketLedger";
+			};
+			name = Debug;
+		};
+		D6987C5A8301EA26FD9F6590 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		227820B06787D28ED3775EE7 /* Build configuration list for PBXNativeTarget "PocketLedgerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D36C56A1EDFCD558548A2AA0 /* Debug */,
+				77AC767C192856F4617ACCF8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5E46A752094636BC84BBC305 /* Build configuration list for PBXNativeTarget "PocketLedger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C16FE258C6795E495256669 /* Debug */,
+				280D19E60FAEA9D48E9297B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D899BE2A3D275EEE2141D59A /* Build configuration list for PBXProject "PocketLedger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6987C5A8301EA26FD9F6590 /* Debug */,
+				7862CC7EBAE7F7B5EF882B74 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5820CA430B95115D57A4E8D0 /* Project object */;
+}

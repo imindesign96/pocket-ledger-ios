@@ -1,0 +1,24 @@
+# PocketLedger
+
+PocketLedger is a production-shaped iOS portfolio project for learning offline-first data, receipt OCR, secure sync, StoreKit, widgets, Live Activities, App Intents, testing, and release automation.
+
+The commit history is intentionally incremental. Each checkpoint should build, have a focused reason to exist, and be explainable in an interview.
+
+## Current checkpoint
+
+- Presentation–Domain–Data boundaries
+- Testable expense repository abstraction
+- Integer minor-unit money representation
+- SwiftUI dashboard and sync-state presentation
+- Unit tests for totals and repository replacement behavior
+
+## Generate and run
+
+```bash
+brew install xcodegen
+xcodegen generate
+open PocketLedger.xcworkspace
+```
+
+Select the `PocketLedger` scheme and an iPhone simulator.
+
