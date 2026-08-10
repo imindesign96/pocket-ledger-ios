@@ -51,6 +51,17 @@
                ReferencedContainer = "container:PocketLedger.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "6FF0FB83274925A67C387267"
+               BuildableName = "PocketLedgerIntegrationTests.xctest"
+               BlueprintName = "PocketLedgerIntegrationTests"
+               ReferencedContainer = "container:PocketLedger.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

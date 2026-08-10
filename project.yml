@@ -44,6 +44,14 @@ targets:
     dependencies:
       - target: PocketLedger
 
+  PocketLedgerIntegrationTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/Integration
+    dependencies:
+      - target: PocketLedger
+
 schemes:
   PocketLedger:
     build:
@@ -57,6 +65,7 @@ schemes:
       targets:
         - name: PocketLedgerTests
           parallelizable: true
+        - name: PocketLedgerIntegrationTests
+          parallelizable: true
     archive:
       config: Release
-

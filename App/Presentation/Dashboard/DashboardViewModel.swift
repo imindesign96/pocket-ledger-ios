@@ -39,12 +39,7 @@ final class DashboardViewModel: ObservableObject {
         }
     }
 
-    func addPracticeExpense() async {
-        let expense = Expense(
-            merchantName: "Practice Coffee",
-            amountMinor: 620,
-            category: .food
-        )
+    func save(_ expense: Expense) async {
         do {
             try await saveExpense(expense)
             expenses = try await loadExpenses()
@@ -53,4 +48,3 @@ final class DashboardViewModel: ObservableObject {
         }
     }
 }
-

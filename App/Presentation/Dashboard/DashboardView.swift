@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DashboardView: View {
     @ObservedObject var viewModel: DashboardViewModel
+    @State private var showsEditor = false
 
     var body: some View {
         Group {
@@ -23,11 +24,16 @@ struct DashboardView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
-                    Task { await viewModel.addPracticeExpense() }
+                    showsEditor = true
                 } label: {
                     Label("Add expense", systemImage: "plus")
                 }
                 .accessibilityIdentifier("expense.add.button")
+            }
+        }
+        .sheet(isPresented: $showsEditor) {
+            ExpenseEditorView { expense in
+                await viewModel.save(expense)
             }
         }
     }
@@ -123,8 +129,8 @@ enum CurrencyFormatter {
         formatter.numberStyle = .currency
         formatter.currencyCode = currencyCode
         formatter.maximumFractionDigits = currencyCode == "JPY" ? 0 : 2
-        let divisor = currencyCode == "JPY" ? 1 : 100
-        return formatter.string(from: NSNumber(value: amountMinor / divisor)) ?? "—"
+        let divisor = currencyCode == "JPY" ? Decimal(1) : Decimal(100)
+        let amount = Decimal(amountMinor) / divisor
+        return formatter.string(from: amount as NSDecimalNumber) ?? "—"
     }
 }
-

@@ -1,12 +1,32 @@
+import SwiftData
 import SwiftUI
 
 @main
 struct PocketLedgerApp: App {
-    private let environment = AppEnvironment.make()
+    private let modelContainer: ModelContainer
+    private let environment: AppEnvironment
+
+    init() {
+        do {
+            let schema = Schema([
+                ExpenseRecord.self,
+                PendingMutationRecord.self,
+            ])
+            let configuration = ModelConfiguration(schema: schema)
+            modelContainer = try ModelContainer(
+                for: schema,
+                configurations: [configuration]
+            )
+            environment = AppEnvironment.make(modelContext: modelContainer.mainContext)
+        } catch {
+            fatalError("Could not create PocketLedger store: \(error)")
+        }
+    }
 
     var body: some Scene {
         WindowGroup {
             AppRootView(environment: environment)
+                .modelContainer(modelContainer)
         }
     }
 }
@@ -52,4 +72,3 @@ private struct SettingsPlaceholderView: View {
         .navigationTitle("Settings")
     }
 }
-

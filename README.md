@@ -11,6 +11,9 @@ The commit history is intentionally incremental. Each checkpoint should build, h
 - Integer minor-unit money representation
 - SwiftUI dashboard and sync-state presentation
 - Unit tests for totals and repository replacement behavior
+- SwiftData persistence with an offline mutation queue
+- Manual expense entry that updates local state immediately
+- In-memory SwiftData integration tests
 
 ## Generate and run
 
@@ -21,4 +24,3 @@ open PocketLedger.xcworkspace
 ```
 
 Select the `PocketLedger` scheme and an iPhone simulator.
-
