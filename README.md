@@ -1,5 +1,9 @@
 # PocketLedger
 
+[![CI](https://github.com/imindesign96/pocket-ledger-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/imindesign96/pocket-ledger-ios/actions/workflows/ci.yml)
+
+![PocketLedger dashboard running on iOS Simulator](docs/images/pocket-ledger-dashboard.png)
+
 PocketLedger is a production-shaped iOS portfolio project for learning offline-first data, receipt OCR, secure sync, StoreKit, widgets, Live Activities, App Intents, testing, and release automation.
 
 The commit history is intentionally incremental. Each checkpoint should build, have a focused reason to exist, and be explainable in an interview.
