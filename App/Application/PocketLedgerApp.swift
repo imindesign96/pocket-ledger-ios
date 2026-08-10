@@ -11,6 +11,7 @@ struct PocketLedgerApp: App {
             let schema = Schema([
                 ExpenseRecord.self,
                 PendingMutationRecord.self,
+                SyncConflictRecord.self,
             ])
             let configuration = ModelConfiguration(schema: schema)
             modelContainer = try ModelContainer(
@@ -39,7 +40,10 @@ private struct AppRootView: View {
     init(environment: AppEnvironment) {
         self.environment = environment
         _dashboardViewModel = StateObject(
-            wrappedValue: DashboardViewModel(repository: environment.expenseRepository)
+            wrappedValue: DashboardViewModel(
+                repository: environment.expenseRepository,
+                syncEngine: environment.syncEngine
+            )
         )
     }
 

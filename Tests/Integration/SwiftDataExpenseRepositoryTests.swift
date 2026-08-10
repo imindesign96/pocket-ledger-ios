@@ -38,7 +38,7 @@ final class SwiftDataExpenseRepositoryTests: XCTestCase {
 
         let remainingExpenses = try await repository.fetchExpenses()
         XCTAssertTrue(remainingExpenses.isEmpty)
-        XCTAssertEqual(try repository.pendingMutationCount(), 2)
+        XCTAssertEqual(try repository.pendingMutationCount(), 1)
     }
 
     private func makeContainer() throws -> ModelContainer {

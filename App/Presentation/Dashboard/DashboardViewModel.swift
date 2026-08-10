@@ -11,13 +11,18 @@ final class DashboardViewModel: ObservableObject {
 
     @Published private(set) var state: State = .idle
     @Published private(set) var expenses: [Expense] = []
+    @Published private(set) var isSyncing = false
+    @Published private(set) var syncMessage = "Stored locally"
+    @Published private(set) var conflictCount = 0
 
     private let loadExpenses: LoadExpensesUseCase
     private let saveExpense: SaveExpenseUseCase
+    private let syncEngine: SyncEngine?
 
-    init(repository: any ExpenseRepository) {
+    init(repository: any ExpenseRepository, syncEngine: SyncEngine? = nil) {
         loadExpenses = LoadExpensesUseCase(repository: repository)
         saveExpense = SaveExpenseUseCase(repository: repository)
+        self.syncEngine = syncEngine
     }
 
     var monthlyTotalMinor: Int {
@@ -34,6 +39,7 @@ final class DashboardViewModel: ObservableObject {
         do {
             expenses = try await loadExpenses()
             state = .loaded
+            await synchronize()
         } catch {
             state = .failed(error.localizedDescription)
         }
@@ -43,8 +49,28 @@ final class DashboardViewModel: ObservableObject {
         do {
             try await saveExpense(expense)
             expenses = try await loadExpenses()
+            await synchronize()
         } catch {
             state = .failed(error.localizedDescription)
+        }
+    }
+
+    func synchronize() async {
+        guard let syncEngine else { return }
+        guard !isSyncing else { return }
+        isSyncing = true
+        defer { isSyncing = false }
+
+        do {
+            let summary = try await syncEngine.synchronize()
+            expenses = try await loadExpenses()
+            conflictCount = summary.conflictCount
+            syncMessage = summary.conflictCount > 0
+                ? "\(summary.conflictCount) conflict needs review"
+                : "Synced \(summary.pushedCount) change(s)"
+        } catch {
+            // Offline is a normal state. Local writes remain usable and queued.
+            syncMessage = "Offline — changes stay queued"
         }
     }
 }

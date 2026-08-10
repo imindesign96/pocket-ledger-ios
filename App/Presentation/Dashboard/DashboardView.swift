@@ -30,6 +30,14 @@ struct DashboardView: View {
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button {
+                    Task { await viewModel.synchronize() }
+                } label: {
+                    Label("Sync", systemImage: "arrow.triangle.2.circlepath")
+                }
+                .disabled(viewModel.isSyncing)
+                .accessibilityIdentifier("sync.button")
+
+                Button {
                     showsScanner = true
                 } label: {
                     Label("Scan receipt", systemImage: "doc.viewfinder")
@@ -90,6 +98,16 @@ struct DashboardView: View {
                     .listRowBackground(Color.clear)
             }
 
+            Section {
+                Label(
+                    viewModel.syncMessage,
+                    systemImage: viewModel.conflictCount > 0
+                        ? "exclamationmark.triangle.fill"
+                        : "icloud"
+                )
+                .foregroundStyle(viewModel.conflictCount > 0 ? .orange : .secondary)
+            }
+
             Section("Recent expenses") {
                 ForEach(viewModel.expenses) { expense in
                     ExpenseRow(expense: expense)
@@ -97,6 +115,7 @@ struct DashboardView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .refreshable { await viewModel.synchronize() }
         .accessibilityIdentifier("expense.list")
     }
 

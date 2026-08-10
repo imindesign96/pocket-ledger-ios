@@ -12,6 +12,7 @@ final class PendingMutationRecord {
     var expenseID: UUID
     var kindRawValue: String
     var payload: Data?
+    var baseVersion: Int = 0
     var createdAt: Date
     var attemptCount: Int
 
@@ -20,6 +21,7 @@ final class PendingMutationRecord {
         expenseID: UUID,
         kind: MutationKind,
         payload: Data?,
+        baseVersion: Int,
         createdAt: Date = Date(),
         attemptCount: Int = 0
     ) {
@@ -27,6 +29,7 @@ final class PendingMutationRecord {
         self.expenseID = expenseID
         kindRawValue = kind.rawValue
         self.payload = payload
+        self.baseVersion = baseVersion
         self.createdAt = createdAt
         self.attemptCount = attemptCount
     }
@@ -35,4 +38,3 @@ final class PendingMutationRecord {
         MutationKind(rawValue: kindRawValue) ?? .upsert
     }
 }
-

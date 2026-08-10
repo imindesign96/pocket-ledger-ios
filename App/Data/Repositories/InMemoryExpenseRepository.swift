@@ -50,9 +50,10 @@ extension Array where Element == Expense {
                 merchantName: "Muji",
                 amountMinor: 2_750,
                 category: .shopping,
-                purchasedAt: calendar.date(byAdding: .day, value: -2, to: now)!
+                purchasedAt: calendar.date(byAdding: .day, value: -2, to: now)!,
+                syncState: .synced,
+                serverVersion: 1
             ),
         ]
     }
 }
-

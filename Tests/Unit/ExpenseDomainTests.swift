@@ -2,6 +2,28 @@ import XCTest
 @testable import PocketLedger
 
 final class ExpenseDomainTests: XCTestCase {
+    func testAPIDecoderAcceptsNodeFractionalISODate() throws {
+        let data = Data(#"""
+        {
+          "id":"11111111-1111-1111-1111-111111111111",
+          "merchant_name":"Backend Grocery",
+          "amount_minor":3280,
+          "currency_code":"JPY",
+          "category":"food",
+          "purchased_at":"2026-08-11T10:00:00.123Z",
+          "note":"",
+          "version":1,
+          "updated_at":"2026-08-11T10:00:00.456Z",
+          "deleted_at":null
+        }
+        """#.utf8)
+
+        let expense = try APIJSONCoding.makeDecoder().decode(ExpenseDTO.self, from: data)
+
+        XCTAssertEqual(expense.amountMinor, 3_280)
+        XCTAssertEqual(expense.version, 1)
+    }
+
     func testReceiptParserPrefersLabelledTotalAndReadsJapaneseDate() throws {
         let draft = ReceiptParser().parse(lines: [
             RecognizedTextLine(text: "TOKYO STORE", confidence: 0.96),

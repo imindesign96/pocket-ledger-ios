@@ -30,6 +30,8 @@ targets:
         UILaunchScreen: {}
         NSCameraUsageDescription: Scan receipts to create expenses without manual entry.
         NSFaceIDUsageDescription: Protect your financial data with Face ID.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
     settings:
