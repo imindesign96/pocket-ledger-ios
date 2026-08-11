@@ -5,9 +5,28 @@ final class PocketLedgerUITests: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
+
         app = XCUIApplication()
+
+        if app.state != .notRunning {
+            app.terminate()
+        }
+
         app.launchArguments = ["--ui-testing"]
         app.launch()
+
+        XCTAssertTrue(
+            app.wait(for: .runningForeground, timeout: 10),
+            "PocketLedger did not reach the foreground"
+        )
+    }
+    
+    override func tearDown() {
+        if app.state != .notRunning {
+            app.terminate()
+        }
+
+        app = nil
     }
 
     func testAddsAnExpenseManually() {
