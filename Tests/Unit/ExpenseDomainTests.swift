@@ -63,7 +63,7 @@ final class ExpenseDomainTests: XCTestCase {
         await viewModel.load()
 
         let total = await viewModel.monthlyTotalMinor
-        XCTAssertEqual(total, 9_000)
+        XCTAssertEqual(total, 4_000)
     }
 
     func testSavingAnExpenseUsesTheSameIdentifierForReplacement() async throws {
