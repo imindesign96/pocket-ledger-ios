@@ -78,6 +78,9 @@ targets:
     platform: iOS
     sources:
       - path: Tests/Unit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: PocketLedger
 
@@ -86,6 +89,9 @@ targets:
     platform: iOS
     sources:
       - path: Tests/Integration
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: PocketLedger
 
@@ -94,6 +100,9 @@ targets:
     platform: iOS
     sources:
       - path: Tests/E2E
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: PocketLedger
 
